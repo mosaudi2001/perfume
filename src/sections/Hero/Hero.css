@@ -1,0 +1,145 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background: var(--bg);
+}
+
+/* ======================
+   BACKGROUND IMAGE (BOTTLE)
+====================== */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg img {
+  width: 100%;
+  object-fit: contain; /* أهم سطر 👌 */
+  height: 100%;
+  max-width: none;
+  position: absolute;
+  opacity: 0;
+  transition: 0.5s ease;
+  filter: blur(4.5px);
+  will-change: opacity, transform;
+  -webkit-filter: blur(4.5px);
+}
+
+/* 🌞 LIGHT MODE */
+:root .img-light {
+  opacity: 1;
+}
+
+/* 🌙 DARK MODE */
+:root.dark .img-light {
+  opacity: 0;
+}
+
+:root.dark .img-dark {
+  opacity: 1;
+}
+
+/* ======================
+   LUXURY OVERLAY
+====================== */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--primary) 10%, transparent),
+    color-mix(in srgb, var(--bg) 90%, transparent)
+  );
+
+  z-index: 1;
+}
+
+/* ======================
+   CONTENT
+====================== */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+/* TITLE */
+.hero h1 {
+  font-size: 80px;
+  letter-spacing: 10px;
+  color: var(--primary);
+  text-shadow: 0 0 25px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+/* SUBTITLE */
+.hero h2 {
+  margin-top: 10px;
+  font-size: 28px;
+  color: var(--text);
+  opacity: 1;
+}
+
+/* TEXT */
+.hero p {
+  margin: 20px auto;
+  max-width: 500px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+/* BUTTON */
+.hero-btn {
+  margin-top: 20px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    color-mix(in srgb, var(--primary) 70%, white)
+  );
+
+  color: #000;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+/* ======================
+   MOBILE
+====================== */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 48px;
+    letter-spacing: 6px;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  /* 💎 FIX MOBILE IMAGE */
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none; /* مهم جدًا */
+  }
+}

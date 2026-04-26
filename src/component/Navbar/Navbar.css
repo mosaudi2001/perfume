@@ -1,0 +1,143 @@
+.navbar {
+  position: fixed !important;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  /* يعتمد على الثيم */
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* CONTAINER */
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.logo img {
+  width: 35px;
+  height: 35px;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 30%, transparent));
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+
+.logo h3 {
+  color: var(--primary);
+  letter-spacing: 6px;
+  font-weight: 500;
+}
+
+/* LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+
+  position: relative;
+  opacity: 0.65;
+  transition: all 0.3s ease;
+}
+
+/* underline effect */
+.nav-links button::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0%;
+  height: 1px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+.nav-links button:hover {
+  opacity: 1;
+  color: var(--primary);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.nav-links button:hover::after {
+  width: 60%;
+}
+
+/* ACTIVE */
+.nav-links .active {
+  color: var(--primary);
+  opacity: 1;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 2px;
+  background: var(--text);
+  transition: 0.3s;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    right: 20px;
+
+    flex-direction: column;
+    gap: 18px;
+
+    background: var(--card);
+    border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+
+    padding: 20px 25px;
+    border-radius: 14px;
+
+    backdrop-filter: blur(12px);
+
+    display: none;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links button {
+    font-size: 15px;
+  }
+}
